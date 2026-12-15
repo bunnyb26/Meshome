@@ -616,7 +616,7 @@ const MODE = 'server';
 async function api(path,body){
   const r=await fetch(path,{method:body?'POST':'GET',credentials:'same-origin',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});
   let j={}; try{ j=await r.json(); }catch(e){}
-  if(!r.ok){ const e=new Error(j.error||'Something went wrong. Try again.'); e.status=r.status; throw e; }
+  if(!r.ok){ const e=new Error(j.error||((r.status===404||r.status===405||r.status===501)?'The sign-in server is not running. Start the project with "npm run dev" or deploy it to Vercel. A plain file server cannot sign you in.':'Something went wrong. Try again.')); e.status=r.status; throw e; }
   return j;
 }
 function showApp(){ const l=$('login'); l.style.transition='opacity .35s'; l.style.opacity='0'; setTimeout(()=>{ l.hidden=true; },360); }

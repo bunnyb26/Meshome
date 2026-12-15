@@ -5,5 +5,6 @@
   "description": "E2E Cyber Tool Atlas by Uttkarsh Verma. Confidential.",
   "engines": { "node": ">=18" },
   "dependencies": { "exceljs": "^4.4.0" },
-  "scripts": { "test": "node test/run.js" }
+  "scripts": { "dev": "node test/dev-server.js",
+    "test": "node test/run.js" }
 }

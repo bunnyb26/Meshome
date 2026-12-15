@@ -44,10 +44,12 @@ Every sign-up is stored, and an Excel list of all members is emailed to the owne
 - Sign-ups are confirmed by your approval, not by an email check, because Resend cannot email members until you verify a domain.
 - Tool links and the citations written in the pipelines come from general knowledge. Spot-check them.
 
-## Run it locally
+## Run it locally (VS Code or any computer)
+The site needs its API, so opening `public/index.html` or using a plain file server (Live Server, `python -m http.server`) will show "Something went wrong" at sign-in. Use the steps below instead.
 ```
 npm install
-node test/run.js        # automated API tests, in-memory storage
-node test/dev-server.js # preview at http://localhost:3001 (owner: kingarthur / *123, local only)
+npm run dev      # preview at http://localhost:3001, opens already signed in as the owner (local only)
+                 # login screen: http://localhost:3001/?login=1  (owner: kingarthur / *123)
+npm test         # automated API tests
 ```
 The local preview uses memory only and sends no email.
